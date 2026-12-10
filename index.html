@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>저장한 숙소 한 번에 비교 · 기획 문서</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1f2328;--muted:#6a737d;--line:#e3e3df;--accent:#2f6fde}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:28px 20px 0}
+.wrap{max-width:880px;margin:0 auto}
+h1.site{margin:0 0 6px;font-size:1.6rem}
+p.lead{margin:0 0 18px;color:var(--muted)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:10px 14px;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;font-weight:600;font-size:.95rem}
+nav a.on{color:var(--accent);border-color:var(--accent)}
+main{padding:24px 20px 60px}
+.doc{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 32px}
+.doc.on{display:block}
+.meta{font-size:.8rem;margin-bottom:8px}
+.meta a{color:var(--muted)}
+.doc h1{font-size:1.45rem;margin-top:0}
+.doc h2{font-size:1.15rem;margin-top:1.8em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.doc h3{font-size:1rem}
+blockquote{margin:1em 0;padding:10px 16px;background:#eef3fc;border-left:4px solid var(--accent);border-radius:4px}
+blockquote p{margin:0}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f2f2ef}
+code{background:#f2f2ef;padding:1px 5px;border-radius:4px;font-size:.88em}
+a{color:var(--accent)}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding-bottom:30px}
+@media (max-width:600px){.doc{padding:20px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 class="site">저장한 숙소 한 번에 비교</h1>
+<p class="lead">자유여행 숙소 비교 MVP 기획 문서. 후보 숙소의 최종 가격, 일정상 이동 시간, 취소 마감일을 나란히 보고 동행과 함께 한 곳을 정하게 돕습니다.</p>
+<nav id="nav"><a href="#04_prd" data-id="04_prd">PRD 초안</a><a href="#01_market" data-id="01_market">시장·경쟁 조사</a><a href="#02_interview" data-id="02_interview">인터뷰 정리</a><a href="#03_domain-story" data-id="03_domain-story">도메인 스토리</a><a href="#02_handoff" data-id="02_handoff">인수인계 메모</a></nav>
+</div></header>
+<main><div class="wrap"><section id="04_prd" class="doc"><div class="meta"><a href="https://github.com/jemkongkenzikong/new-project/blob/main/docs/04_prd.md">docs/04_prd.md</a></div><h1 id="04-prd-초안-1페이지-저장한-숙소-한-번에-비교">04. PRD 초안
+(1페이지): 저장한 숙소 한 번에 비교</h1>
+<blockquote>
+<p><strong>한 줄 요약:</strong> 여행을 준비하는 사람이 후보 숙소의 최종
+가격, 일정상 이동 시간, 취소 마감일을 나란히 보고 동행과 함께 한 곳을
+정하게 돕는다.</p>
+</blockquote>
+<ul>
+<li>상태: 초안 (2026-12-06)</li>
+<li>근거: <code>02_interview.md</code>(설문 7명),
+<code>03_domain-story.md</code>, <code>01_market.md</code></li>
+<li>표기: 근거 없이 세운 내용은 <strong>가정</strong>이라고 적었다.</li>
+</ul>
+<h2 id="1-문제">1. 문제</h2>
+<p>자유여행 준비자는 저장해 둔 숙소 중 한 곳을 예약하려 할 때, 최종
+가격, 일정상 이동 편의, 취소 조건을 비교하느라 예약 페이지와 지도 앱을
+반복해서 열어 본다.</p>
+<ul>
+<li>근거: 설문 7명 중 4명이 두 곳을 6번 이상 오갔고, 가장 답답한
+순간으로 동선 따져보기를 꼽은 사람이 4명이었다.</li>
+<li>근거: 5명이 목록가와 최종가 차이를 겪었다.</li>
+</ul>
+<h2 id="2-타겟">2. 타겟</h2>
+<ul>
+<li>일정을 먼저 잡고 그 장소 근처에서 숙소를 고르며, 후보가 3곳 이상인
+자유여행 준비자 (근거: 설문 7명 모두 후보 3곳 이상)</li>
+<li>동행과 후보를 함께 보고 정하는 사람 (근거: 5명이 동행에게 보여주려
+숙소를 다시 열어 봄)</li>
+<li><strong>가정:</strong> 여행 빈도, 연령, 직업은 응답에 없어서 정하지
+않았다.</li>
+</ul>
+<h2 id="3-핵심-흐름-바뀐-방식-3단계">3. 핵심 흐름 (바뀐 방식,
+3단계)</h2>
+<ol type="1">
+<li>[여행을 준비하는 사람이] {일정과 후보 숙소를 한곳에 모아 두고,
+후보마다 최종 가격, 일정상 이동 시간, 취소 마감일을 나란히 놓고
+본다}.</li>
+<li>[동행이] {같은 비교를 보고 의견을 남긴다}.</li>
+<li>[여행을 준비하는 사람이] {동행의 의견과 나란히 놓인 비교를 보고 한
+곳을 정해 예약한다}.</li>
+</ol>
+<h2 id="4-안-만들-것">4. 안 만들 것</h2>
+<ul>
+<li>예약과 결제를 대신 처리하는 기능 (예약은 숙소 예약 페이지에서
+한다)</li>
+<li>숙소를 검색하거나 추천하는 기능</li>
+<li>일정을 자동으로 짜 주는 기능</li>
+<li>항공, 액티비티 등 숙소 외 예약</li>
+<li>숙소를 운영하는 사람을 위한 기능</li>
+</ul>
+<h2 id="5-핵심-지표와-목표-행동-기준">5. 핵심 지표와 목표 (행동
+기준)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>지표</th>
+<th>현재</th>
+<th>목표</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>후보 3곳 비교를 끝내는 데 걸린 시간 (중앙값)</td>
+<td>숙소 하나에 3~5분(시장조사 블로그 1건). 3곳이면 약 9~15분은
+<strong>가정</strong></td>
+<td>10분 이내 (<strong>가정</strong>)</td>
+</tr>
+<tr class="even">
+<td>비교하는 동안 다른 앱·페이지로 이동한 횟수</td>
+<td>7명 중 4명이 6번 이상</td>
+<td>비교를 끝낸 사용자의 70%가 1회 이하 (<strong>가정</strong>)</td>
+</tr>
+<tr class="odd">
+<td>비교를 시작한 사용자 중 동행에게 공유한 비율</td>
+<td>측정 전</td>
+<td>50% 이상 (<strong>가정</strong>)</td>
+</tr>
+<tr class="even">
+<td>비교를 시작한 사용자 중 한 곳을 정한 비율</td>
+<td>측정 전</td>
+<td>40% 이상 (<strong>가정</strong>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-홍보-채널-후보-2개-모두-가정">6. 홍보 채널 후보 2개 (모두
+<strong>가정</strong>)</h2>
+<ol type="1">
+<li>여행 후기 블로그·유튜브: 설문 7명 중 4명이 숙소를 고를 때
+사용했으므로 접점은 있으나, 홍보 효과는 확인되지 않았다.</li>
+<li>여행 커뮤니티·SNS(인스타 등): 설문 7명 중 1명이 언급했다. 근거가
+약해서 작게 시험한다.</li>
+</ol>
+<h2 id="7-지킬-것-ox로-판정">7. 지킬 것 (O/X로 판정)</h2>
+<ol type="1">
+<li>비교 화면에는 후보마다 최종 가격(세금·수수료 포함), 일정 장소까지의
+이동 시간, 무료 취소 마감일 세 값이 모두 표시된다.</li>
+<li>후보 3곳을 비교하는 동안 다른 예약 페이지나 지도 앱을 열지 않아도
+비교를 끝낼 수 있다.</li>
+<li>사용자가 직접 누르기 전에는 예약이나 결제가 실행되지 않는다.</li>
+</ol>
+<h2 id="8-확인할-것">8. 확인할 것</h2>
+<ul>
+<li>최종 가격과 취소 마감일을 정확히 가져올 수 있는지
+(<strong>가정</strong>, 확인하지 않음)</li>
+<li>취소 조건은 7명 중 3명만 확인해서 첫 버전에서 뺄지 판단이
+필요하다.</li>
+<li>설문 응답이 보기에 쏠렸을 수 있어, 동선이 가장 큰 고통이라는 점은
+자유 서술로 재확인이 필요하다.</li>
+</ul></section><section id="01_market" class="doc"><div class="meta"><a href="https://github.com/jemkongkenzikong/new-project/blob/main/docs/01_market.md">docs/01_market.md</a></div><h1 id="01-시장경쟁-조사-저장한-숙소-최종-비교">01. 시장·경쟁 조사:
+저장한 숙소 최종 비교</h1>
+<blockquote>
+<p><strong>한 줄 요약:</strong> 저장해 둔 숙소의 최종가(세금 포함), 취소
+조건, 내 일정 기준 이동 편의를 한 화면에서 비교해 주는 서비스는 찾지
+못했어요. 사람들은 엑셀과 구글맵을 오가며 직접 비교하고 있고, 가장 많이
+보인 불만은 "목록에서 본 가격과 결제 직전 최종가가 다르다"는
+것이었어요.</p>
+</blockquote>
+<ul>
+<li>조사일: 2026-12-06</li>
+<li>조사 방법: 웹 검색. 불만은 앱 리뷰와 커뮤니티의 실제 사용자 글에서
+찾았고, 출처를 못 찾은 항목은 '가정'으로 표시했어요.</li>
+</ul>
+<h2 id="풀려는-문제">풀려는 문제</h2>
+<p>자유여행을 준비하는 사람은 저장해 둔 숙소 중 한 곳을 예약하려 할 때
+최종 가격, 일정상 이동 편의, 취소 조건을 비교해야 해요. 그래서 예약
+페이지와 지도 앱을 계속 번갈아 열어 봐야 해요.</p>
+<h2 id="경쟁-현황">경쟁 현황</h2>
+<table>
+<thead>
+<tr class="header">
+<th>유형</th>
+<th>서비스·방법</th>
+<th>누가 쓰나</th>
+<th>잘하는 것</th>
+<th>불만</th>
+<th>출처·날짜</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>직접 경쟁</td>
+<td>Google 호텔 (Google Travel)</td>
+<td>여러 예약 사이트 가격을 한 번에 보려는 여행자</td>
+<td>지도 위에서 숙소 가격 비교, 저장, 가격 추적</td>
+<td><strong>가정:</strong> 저장해 둔 숙소끼리 최종가, 취소 조건, 내 일정
+기준 동선을 나란히 비교할 수 없음. Google 호텔을 직접 언급한 사용자 글은
+못 찾았어요</td>
+<td>가정</td>
+</tr>
+<tr class="even">
+<td>직접 경쟁</td>
+<td>트리바고 같은 메타서치</td>
+<td>최저가를 찾는 가격 민감형 여행자</td>
+<td>여러 사이트 가격을 한 화면에 보여줌</td>
+<td>"Show Deal을 누르니 £111이던 가격이 호텔 사이트에서는 £245에 세금
+별도"</td>
+<td><a
+href="https://forums.moneysavingexpert.com/discussion/5455543/using-trivago">MoneySavingExpert
+포럼</a>, 2016-04-30</td>
+</tr>
+<tr class="odd">
+<td>간접 경쟁</td>
+<td>Wanderlog (여행 일정 플래너)</td>
+<td>일정과 장소를 지도로 짜는 자유여행자</td>
+<td>지도와 일정을 한곳에 모으고 예약 메일을 가져옴</td>
+<td>"지도 검색 기능이 형편없다", 장소를 일정에 넣는 방법이 불분명함</td>
+<td><a
+href="https://trustpilot.com/review/wanderlog.com">Trustpilot</a>,
+2026-05-04</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>전달한 예약 메일이 일정에 안 떠서 이중 예약이 생김</td>
+<td><a
+href="https://trustpilot.com/review/wanderlog.com">Trustpilot</a>,
+2026-07-19</td>
+</tr>
+<tr class="odd">
+<td>간접 경쟁</td>
+<td>Booking.com, Agoda, Airbnb 위시리스트</td>
+<td>예약 앱 안에서 후보를 저장해 두는 대부분의 여행자</td>
+<td>지도 보기, 필터, 리뷰, 무료 취소 표시</td>
+<td>미국 사용자에게는 첫 검색 화면 가격에 VAT와 도시세가 빠져 있어서,
+호텔 공식 사이트와 비교할 때 주의해야 함</td>
+<td><a
+href="https://community.ricksteves.com/travel-forum/general-europe/booking-com-initial-rates-now-exclude-vat">Rick
+Steves 포럼</a>, 2026-02-02</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Agoda: "결제 페이지의 최종가가 이전 페이지와 달랐다"</td>
+<td><a
+href="https://uk.trustpilot.com/review/www.agoda.com?page=5">Trustpilot</a>,
+2026-09-30</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>Airbnb: 지도에 뜬 가격보다 숙소 상세 페이지 가격이 더 높음</td>
+<td><a
+href="https://community.withairbnb.com/t5/Help/Listing-price-higher-than-map-price/m-p/1069684">Airbnb
+커뮤니티</a>, 날짜 표시 없음</td>
+</tr>
+<tr class="even">
+<td>현상 유지</td>
+<td>엑셀·구글시트에 정리하고 구글맵·스트리트뷰로 확인</td>
+<td>꼼꼼하게 준비하는 계획형 여행자</td>
+<td>공식 사이트 가격, Booking.com 가격, 평점, 공항·대중교통 거리를 직접
+열로 만들어 비교함</td>
+<td>"머릿속으로는 절대 다 비교 못 한다", 숙소 하나에 3~5분씩 걸리고,
+공식 사이트·Booking.com·구글을 따로 확인함</td>
+<td><a
+href="https://allaboutplanners.com.au/travel-planning-how-to-choose-a-hotel-my-step-by-step-process/">All
+About Planners 블로그</a>, 2019-03-21 작성, 2026-08-01 갱신</td>
+</tr>
+<tr class="odd">
+<td>현상 유지</td>
+<td>예약 앱 필터와 리뷰를 믿고 고르기</td>
+<td>시간 없는 일반 여행자</td>
+<td>빠름</td>
+<td>필터로 '세탁기 있음', '주차 가능'을 골랐는데 실제로는 없었음. 도시
+진입 비용과 주차비도 나중에 붙음</td>
+<td><a href="https://brunch.co.kr/@wunderland/5">브런치</a>,
+2026-09-15</td>
+</tr>
+</tbody>
+</table>
+<h2 id="mvp-관점에서-보이는-빈틈">MVP 관점에서 보이는 빈틈</h2>
+<ul>
+<li><strong>최종가:</strong> 목록 가격과 결제 직전 가격이 달라서 생기는
+불만이 여러 서비스에서 반복돼요 (트리바고, Booking.com, Agoda,
+Airbnb).</li>
+<li><strong>이동 편의:</strong> 숙소를 내 일정(방문할 곳) 기준으로
+비교해 주는 도구는 찾지 못했어요. 계획형 여행자는 엑셀에 거리 열을 직접
+만들어 쓰고 있어요.</li>
+<li><strong>취소 조건:</strong> 무료 취소 여부는 표시되지만, 저장한
+숙소끼리 취소 마감일과 수수료를 나란히 비교하는 기능은 찾지 못했어요. 이
+항목은 직접적인 사용자 불만 글을 찾지 못해서 가정이에요.</li>
+</ul>
+<h2 id="한계">한계</h2>
+<ul>
+<li>Trustpilot은 웹에 저장된 사본(2026년 10월 무렵)을 읽은 거라 최신
+리뷰가 일부 빠졌을 수 있어요.</li>
+<li>레딧은 검색이 막혀 출처에서 제외했어요.</li>
+<li>Google 호텔에 대한 불만은 실제 사용자 글을 찾지 못해서 가정으로
+남겼어요.</li>
+</ul></section><section id="02_interview" class="doc"><div class="meta"><a href="https://github.com/jemkongkenzikong/new-project/blob/main/docs/02_interview.md">docs/02_interview.md</a></div><h1 id="02-인터뷰-메모-정리-숙소-예약-경험-7명">02. 인터뷰 메모 정리:
+숙소 예약 경험 (7명)</h1>
+<blockquote>
+<p><strong>한 줄 요약:</strong> 7명 중 6명이 동선(일정상 거리)을 따로
+따져봤고 4명은 이를 가장 답답한 순간으로 꼽았어요. 시장조사가 중요하게
+본 최종가는 5명이 확인했지만 가장 답답했다고 한 사람은 1명이었어요. 취소
+조건은 3명만 확인했어요.</p>
+</blockquote>
+<ul>
+<li>자료: 설문 응답 7건(2026-12-06 제출), 질문 12개. 객관식 선택지와
+짧은 자유 입력으로 이루어져 있어요.</li>
+<li>비교 기준: <code>docs/01_market.md</code>의 가설</li>
+</ul>
+<h2 id="한계-먼저-읽어-주세요">한계 (먼저 읽어 주세요)</h2>
+<ul>
+<li>응답에 직업·하는 일 정보가 없어서 "누구"는 여행 정보(도시, 동행)로
+대신 적었어요.</li>
+<li>보기를 고르는 방식이라 "그 사람 말 그대로"는 본인이 고른 보기
+문구예요. 직접 말한 문장은 자유 입력란에 쓴 것만 따옴표로 넣었어요.</li>
+<li>7명이라 비율은 방향을 보는 용도로만 써 주세요.</li>
+<li>보기에 시장조사에서 나온 항목(최종가, 동선, 취소 조건)이 들어 있어서
+응답이 그쪽으로 쏠렸을 수 있어요. "놀란 점"은 응답을 보고 제가 해석한
+것이라 확인이 필요해요.</li>
+</ul>
+<h2 id="1-응답자별-정리">1. 응답자별 정리</h2>
+<table>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>누구 (여행 정보)</th>
+<th>마지막으로 한 때</th>
+<th>가장 귀찮았던 것 (고른 보기)</th>
+<th>지금 쓰는 방법</th>
+<th>놀란 점 (해석)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>가족여행, 괌 4박 5일</td>
+<td>6개월 이상 전</td>
+<td>최종가 확인·비교</td>
+<td>가격 비교 사이트. 위시리스트, 엑셀·노션, 메신저에 저장</td>
+<td>6개 항목을 모두 확인했고 후보는 3~5곳인데 결국 리뷰로 골랐어요. 예약
+후 후회했지만 그냥 갔어요</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>베트남 여행</td>
+<td>3~6개월 전</td>
+<td>숙소별 동선 따져보기</td>
+<td>구글맵에 후보 핀 찍기. 브라우저 탭을 열어 둠</td>
+<td>목록가와 최종가 차이가 커서 숙소를 바꿨어요. 6개 항목을 모두
+확인했지만 후회했어요</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>하노이 3박 4일</td>
+<td>3~6개월 전</td>
+<td>숙소별 동선 따져보기</td>
+<td>구글맵에 후보 핀 찍기</td>
+<td>최종가는 확인하지 않았고(리뷰·동선·사진만), 취소 조건은 한 번 더
+열어 봤어요. 후회는 없었어요</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>강원도 1박</td>
+<td>1개월 이내</td>
+<td>숙소별 동선 따져보기</td>
+<td>구글맵에 후보 핀 찍기. 인스타(자유 입력)도 참고</td>
+<td>확인한 항목이 리뷰·사진뿐인데도 다른 사이트와 가격을 다시
+비교했어요. 예약 후 취소·재예약했어요</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>일본·홍콩 여행</td>
+<td>1~3개월 전</td>
+<td>동행과 의견 맞추기</td>
+<td>그냥 참고 반복. 메신저에 저장</td>
+<td>예약 페이지와 지도 앱을 10번 이상 오갔고 결정은 동행의
+선택이었어요</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>친구와 여행(도시는 자유 입력으로 "도시"라고만 적음)</td>
+<td>6개월 이상 전</td>
+<td>흩어진 후보 모으기</td>
+<td>가격 비교 사이트. 캡처·메모에 저장</td>
+<td>후보를 찾는 기간이 당일인데도 6~10번 오갔고, 예약 후
+취소·재예약했어요</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>싱가포르 3박 5일, 2인</td>
+<td>1개월 이내</td>
+<td>숙소별 동선 따져보기</td>
+<td>구글맵에 후보 핀 찍기. 구글맵 저장</td>
+<td>목록가와 최종가가 달라 놀랐지만 그대로 예약했어요. 탐색에 2주 이상,
+후보 6~10곳</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-숫자로-본-행동-7명-기준">2. 숫자로 본 행동 (7명 기준)</h2>
+<ul>
+<li>예약 전 비교 항목: 리뷰 7, 사진 7, 동선 6, 최종가 5, 이동 시간 4,
+취소 조건 3</li>
+<li>예약 페이지와 지도 앱을 오간 횟수: 2~5번 3명, 6~10번 3명, 10번 이상
+1명</li>
+<li>이미 본 숙소를 다시 연 이유: 위치·동선 6, 동행에게 보여주려고 5,
+최종가 4, 가격 변동 4, 취소 조건 1</li>
+<li>가장 답답한 순간: 동선 4, 최종가 1, 동행 의견 1, 흩어진 후보 1</li>
+<li>지금 쓰는 방법: 구글맵 핀 4, 가격 비교 사이트 2, 그냥 참고 반복
+1</li>
+<li>결정 이유: 리뷰 3, 동선 2, 동행의 선택 2</li>
+<li>예약 후: 취소·재예약 2, 후회했지만 그냥 감 2, 없음 3</li>
+<li>목록가와 최종가 차이를 겪은 사람: 5명 (다른 사이트와 재비교 3, 숙소
+변경 1, 그대로 예약 1)</li>
+</ul>
+<h2 id="3-시장조사-가설과-같은-점">3. 시장조사 가설과 같은 점</h2>
+<ul>
+<li><strong>최종가 불만은 실제로 있어요.</strong> 5명이 목록가와 최종가
+차이를 겪었고, 그중 4명은 재비교나 숙소 변경 같은 행동을 했어요.</li>
+<li><strong>현상 유지는 구글맵 중심의 수동 작업이에요.</strong>
+시장조사는 엑셀과 구글맵을 오간다고 봤는데, 구글맵에 후보 핀을 찍는
+방식이 4명으로 가장 많았어요.</li>
+<li><strong>동선·이동 편의를 비교해 주는 도구는 쓰지 않았어요.</strong>
+7명 중 누구도 전용 서비스를 언급하지 않았고, 모두 지도 앱을 직접
+열었어요.</li>
+<li><strong>예약 앱 위시리스트가 후보 저장의 기본이에요.</strong> 5명이
+위시리스트에 저장했어요.</li>
+</ul>
+<h2 id="4-시장조사-가설과-다른-점">4. 시장조사 가설과 다른 점</h2>
+<ul>
+<li><strong>가장 큰 고통은 최종가가 아니라 동선이에요.</strong>
+시장조사는 최종가 불만을 가장 많이 봤지만, 가장 답답한 순간으로는 동선
+4명, 최종가 1명이었어요.</li>
+<li><strong>취소 조건은 비교 대상이 거의 아니에요.</strong> 시장조사는
+빈틈이라고 가정했지만 3명만 확인했고 다시 열어 본 이유로는 1명만
+꼽았어요. 이 가정은 약해졌어요.</li>
+<li><strong>동행과 맞추는 일이 새로 보여요.</strong> 시장조사에는 없던
+항목인데, 다시 열어 본 이유로 5명이, 가장 답답한 순간으로 1명이, 결정
+이유로 2명이 골랐어요.</li>
+<li><strong>가격 비교 사이트는 일부만 써요.</strong> 2명만 썼어요. 유료
+도구보다 구글맵 핀 같은 무료 수동 방식이 더 흔해요.</li>
+<li><strong>결정은 가격이 아니라 리뷰와 동선, 동행이에요.</strong>
+최종가나 취소 조건으로 결정했다는 사람은 없었어요.</li>
+</ul>
+<h2 id="5-아직-확인이-필요한-것">5. 아직 확인이 필요한 것</h2>
+<ul>
+<li>동선이 가장 큰 고통이라는 점이 보기 때문에 쏠린 결과인지(자유 서술로
+재확인).</li>
+<li>최종가 확인이 안 된 2명(하노이, 강원도)은 가격을 어디서 어떻게
+봤는지.</li>
+<li>후회·재예약 4건이 무엇 때문이었는지(가격, 위치, 취소 조건 중).
+설문에서는 이유를 묻지 않았어요.</li>
+<li>응답자 직업과 여행 빈도. 다음 인터뷰에서는 이를 묻는 항목이
+필요해요.</li>
+</ul></section><section id="03_domain-story" class="doc"><div class="meta"><a href="https://github.com/jemkongkenzikong/new-project/blob/main/docs/03_domain-story.md">docs/03_domain-story.md</a></div><h1 id="03-도메인-스토리-지금-방식과-바뀐-방식">03. 도메인 스토리: 지금
+방식과 바뀐 방식</h1>
+<blockquote>
+<p><strong>한 줄 요약:</strong> 지금은 여행을 준비하는 사람이 후보
+숙소마다 가격, 이동 시간, 취소 조건을 따로 확인해 직접 비교하지만, 바뀐
+방식에서는 세 가지를 한 번에 나란히 보고 동행과 함께 정한다.</p>
+</blockquote>
+<ul>
+<li>근거: <code>docs/01_market.md</code>(시장조사),
+<code>docs/02_interview.md</code>(설문 7명), 채팅 인터뷰
+5문항(2026-12-06)</li>
+<li>행위자: 여행을 준비하는 사람, 동행, 숙소를 운영하는 사람</li>
+<li>표기: "[누가] {무엇을} 한다"</li>
+</ul>
+<h2 id="1-지금-방식-도구-없이">1. 지금 방식 (도구 없이)</h2>
+<ol type="1">
+<li>[여행을 준비하는 사람이] {가려는 곳과 날짜별 일정을 전체적으로 먼저
+잡는다}.</li>
+<li>[여행을 준비하는 사람이] {그날 가는 장소들 근처에서 묵을 만한 숙소를
+골라 후보로 모은다}.</li>
+<li>[숙소를 운영하는 사람이] {가격, 취소 조건, 위치 설명을 정해 두고
+안내한다}.</li>
+<li>[여행을 준비하는 사람이] {후보마다 위치, 가격, 취소 조건을 확인해
+후보 목록에 넣는다}.</li>
+<li>[여행을 준비하는 사람이] {운영자의 안내를 그대로 믿지 않고, 일정의
+중심 지역에서 후보가 얼마나 떨어졌는지 직접 따진다}.</li>
+<li>[동행이] {후보 목록을 먼저 보고 의견을 낸다}.</li>
+<li>[여행을 준비하는 사람이] {동행에게 후보를 먼저 보여주거나, 동행의
+의견을 받아 일정과 다시 맞춰 보거나, 둘이 같이 하나씩 보며 이야기해서 한
+곳으로 정한다}.</li>
+</ol>
+<h2 id="2-바뀐-방식-서비스가-생긴-뒤">2. 바뀐 방식 (서비스가 생긴
+뒤)</h2>
+<p>핵심 흐름 (세 문장):</p>
+<ol type="1">
+<li>[여행을 준비하는 사람이] {일정과 후보 숙소를 한곳에 모아 두고,
+후보마다 최종 가격, 일정상 이동 시간, 취소 마감일을 나란히 놓고
+본다}.</li>
+<li>[동행이] {같은 비교를 보고 의견을 남긴다}.</li>
+<li>[여행을 준비하는 사람이] {동행의 의견과 나란히 놓인 비교를 보고 한
+곳을 정해 예약한다}.</li>
+</ol>
+<p>달라지는 점:</p>
+<ul>
+<li>지금 4~5번에서 후보마다 따로 확인하고 직접 따지던 일이, 한 번의
+비교로 줄어든다.</li>
+<li>7번에서 세 가지 방식으로 갈리던 동행과의 정리가 같은 비교를 함께
+보는 한 가지로 모인다.</li>
+<li>[숙소를 운영하는 사람이] {가격, 취소 조건, 위치 설명을 정해 두고
+안내한다}는 그대로다.</li>
+</ul>
+<h2 id="3-논의점-빠진-부분과-가정">3. 논의점 (빠진 부분과 가정)</h2>
+<ul>
+<li>인터뷰에서 가장 답답하다고 한 것은 동선(4명)이라서, 바뀐 방식 1번의
+중심은 이동 시간이에요. 최종 가격과 취소 마감일은 비교 대상으로 넣었지만
+필요도는 낮게 나왔어요(취소 조건 확인 3명).</li>
+<li>숙소를 운영하는 사람의 일은 직접 들은 내용이 아니라 가정이에요.</li>
+<li>동행과의 의견 정리가 세 방식 중 어떤 때 어느 쪽인지, 의견이 갈렸을
+때 어떻게 정하는지는 모르는 상태예요.</li>
+<li>일정이 바뀔 때 비교를 다시 하는지 확인이 필요해요.</li>
+<li>바뀐 방식은 서비스가 최종 가격과 취소 마감일을 정확히 가져올 수
+있다는 가정 위에 있어요. 실제로 가능한지는 확인하지 않았어요.</li>
+</ul></section><section id="02_handoff" class="doc"><div class="meta"><a href="https://github.com/jemkongkenzikong/new-project/blob/main/docs/02_handoff.md">docs/02_handoff.md</a></div><h1 id="인수인계-자유여행-숙소-비교-mvp-project1-6주차">인수인계:
+자유여행 숙소 비교 MVP (Project1, 6주차)</h1>
+<blockquote>
+<p>한 줄 요약: 시장 조사(docs/01_market.md)를 마쳤고, 문제를 확인할
+인터뷰 질문지 12문항 초안과 타이틀 후보까지 정했다. 다음 단계는 인터뷰
+대상 모집과 실행이다.</p>
+</blockquote>
+<h2 id="1-풀려는-문제">1. 풀려는 문제</h2>
+<p>자유여행 준비자는 저장해 둔 숙소 중 한 곳을 예약하려 할 때, 최종
+가격, 일정상 이동 편의, 취소 조건을 비교하느라 예약 페이지와 지도 앱을
+반복해서 열어 본다.</p>
+<h2 id="2-완료한-것">2. 완료한 것</h2>
+<ul>
+<li><strong>시장 조사</strong>: 직접 경쟁, 간접 경쟁, 현상 유지를 웹에서
+조사하고 사용자 불만을 출처·날짜와 함께 정리했다. 출처를 못 찾은 항목은
+'가정'으로 표시했다. 결과는 <code>docs/01_market.md</code>.</li>
+<li><strong>주요 발견</strong>
+<ul>
+<li>가장 많은 불만은 목록 가격과 결제 직전 최종가가 다르다는
+점이다.</li>
+<li>일정 기준 이동 편의를 비교해 주는 도구는 찾지 못했다.</li>
+<li>현상 유지 방법은 엑셀과 구글맵을 직접 오가는 것이다.</li>
+<li>Google 호텔을 직접 언급한 사용자 불만은 못 찾아 '가정'으로 남아
+있다.</li>
+</ul></li>
+<li><strong>인터뷰 질문지</strong>: 채팅에서 12문항 보기형으로 확정(아래
+3번 요약). 파일로는 아직 저장하지 않았다.</li>
+</ul>
+<h2 id="3-인터뷰-질문지-요약-the-mom-test-원칙">3. 인터뷰 질문지 요약
+(The Mom Test 원칙)</h2>
+<p>원칙: 의견과 미래가 아니라 지난 행동을 묻는다. 내 아이디어나 서비스를
+설명하지 않는다. 10~15분, 12문항 이내.</p>
+<ul>
+<li>A. 마지막 경험 고정: 최근 숙소 예약 시점·도시·동행, 함께 쓴
+도구.</li>
+<li>B. 순서: 탐색 기간, 후보 수와 저장 위치, 비교한 항목과 확인 장소,
+예약 페이지와 지도 앱을 오간 횟수, 다시 열어 본 이유, 최종 선택
+이유.</li>
+<li>C. 가장 불편한 점: 목록가와 최종가 차이 경험, 가장 답답했던
+순간.</li>
+<li>D. 해 본 방법: 불편을 줄이려 쓴 방법과 한계, 예약 후 후회나
+재탐색.</li>
+<li>모든 문항은 1번에서 떠올린 한 번의 예약만 기준으로 묻고, 보기에는
+항상 '기타'를 둔다.</li>
+<li>타이틀 후보(추천 1번): "지난 여행, 숙소는 어떻게 고르셨어요?"</li>
+</ul>
+<h2 id="4-열린-질문과-가정">4. 열린 질문과 가정</h2>
+<ul>
+<li>Google 호텔 관련 불만은 가정이다. 인터뷰에서 확인이 필요하다.</li>
+<li>세 비교 항목(최종가, 동선, 취소 조건) 중 실제로 가장 큰 고통이
+무엇인지는 미확인이다.</li>
+<li>사용자가 이미 대안(엑셀, 지도 핀 등)을 만들 만큼 절실한지는
+미확인이다.</li>
+</ul>
+<h2 id="5-다음-단계-제안">5. 다음 단계 제안</h2>
+<ol type="1">
+<li>질문지를 파일로 저장하고 타이틀을 확정한다.</li>
+<li>최근 6개월 안에 자유여행 숙소를 예약한 사람 5~8명을 모집한다.</li>
+<li>인터뷰를 진행하고, 질문 6·10번의 답을 중심으로 가장 큰 고통 지점을
+집계한다.</li>
+<li>결과로 MVP 범위를 정한다.</li>
+</ol>
+<h2 id="6-파일-위치">6. 파일 위치</h2>
+<ul>
+<li>프로젝트 공유 폴더 <code>/mnt/project-files/docs/</code>
+<ul>
+<li><code>01_market.md</code>: 시장 조사</li>
+<li><code>02_handoff.md</code>: 이 문서</li>
+</ul></li>
+<li>연결된 저장소와 내 컴퓨터 폴더는 없다.</li>
+</ul></section></div></main>
+<footer>소스: <a href="https://github.com/jemkongkenzikong/new-project">github.com/jemkongkenzikong/new-project</a></footer>
+<script>
+function show(){var id=location.hash.slice(1);var secs=document.querySelectorAll('.doc');if(!document.getElementById(id)||!document.getElementById(id).classList.contains('doc'))id=secs[0].id;
+secs.forEach(function(s){s.classList.toggle('on',s.id===id)});
+document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.id===id)});window.scrollTo(0,0)}
+window.addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
