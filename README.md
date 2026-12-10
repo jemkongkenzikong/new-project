@@ -4,7 +4,7 @@
 
 - 마지막 정리: 2026-12-10
 - 메인 저장소: https://github.com/jemkongkenzikong/new-project
-- 배포 화면: https://newproject-1-jemkongkenzikong.vercel.app (Vercel 프로젝트 `newproject-1`)
+- 배포 화면: https://newproject-1-lovat.vercel.app (Vercel 프로젝트 `newproject-1`)
 
 ## 읽는 순서
 

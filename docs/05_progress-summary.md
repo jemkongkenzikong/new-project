@@ -89,7 +89,7 @@
 | 이전 사본 | https://github.com/jemkongkenzikong/Project1 | 12-10 첫 푸시 그대로(문서만), 공개 |
 | 이전 사본 | https://github.com/jemkongkenzikong/project1_6 | 12-10 첫 푸시 그대로(문서만), 공개 |
 | Vercel 프로젝트 | `newproject-1` ([대시보드](https://vercel.com/jemkongkenzikong/newproject-1)) | Production READY |
-| 정식 주소 | https://newproject-1-jemkongkenzikong.vercel.app | main에 푸시하면 자동 배포 |
+| 정식 주소 | https://newproject-1-lovat.vercel.app | main에 푸시하면 자동 배포 |
 
 **new-project 저장소 구조**
 ```
