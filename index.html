@@ -38,7 +38,7 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding-bottom:30px}
 <header><div class="wrap">
 <h1 class="site">저장한 숙소 한 번에 비교</h1>
 <p class="lead">자유여행 숙소 비교 MVP 기획 문서. 후보 숙소의 최종 가격, 일정상 이동 시간, 취소 마감일을 나란히 보고 동행과 함께 한 곳을 정하게 돕습니다.</p>
-<nav id="nav"><a href="#05_progress-summary" data-id="05_progress-summary">진행 요약</a><a href="#04_prd" data-id="04_prd">PRD 초안</a><a href="#01_market" data-id="01_market">시장·경쟁 조사</a><a href="#02_survey-questions" data-id="02_survey-questions">설문 질문지</a><a href="#02_interview" data-id="02_interview">인터뷰 정리</a><a href="#03_domain-story" data-id="03_domain-story">도메인 스토리</a><a href="#02_handoff" data-id="02_handoff">옛 인수인계</a></nav>
+<nav id="nav"><a href="#05_progress-summary" data-id="05_progress-summary">진행 요약</a><a href="#04_prd" data-id="04_prd">PRD 초안</a><a href="#decisions" data-id="decisions">결정 사항</a><a href="#01_market" data-id="01_market">시장·경쟁 조사</a><a href="#02_survey-questions" data-id="02_survey-questions">설문 질문지</a><a href="#02_interview" data-id="02_interview">인터뷰 정리</a><a href="#03_domain-story" data-id="03_domain-story">도메인 스토리</a><a href="#02_handoff" data-id="02_handoff">옛 인수인계</a></nav>
 </div></header>
 <main><div class="wrap"><section id="05_progress-summary" class="doc"><div class="meta"><a href="https://github.com/jemkongkenzikong/new-project/blob/main/docs/05_progress-summary.md">docs/05_progress-summary.md</a></div><h1 id="05-진행-요약-지금까지-한-일-2026-12-10-기준">05. 진행 요약:
 지금까지 한 일 (2026-12-10 기준)</h1>
@@ -76,14 +76,14 @@ footer{color:var(--muted);font-size:.8rem;text-align:center;padding-bottom:30px}
 <h3 id="2026-12-06-기획-문서-작업">2026-12-06: 기획 문서 작업</h3>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>단계</th>
 <th>한 일</th>
 <th>결과 파일</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1. 시장·경쟁 조사</td>
 <td>직접 경쟁(Google 호텔, 트리바고), 간접 경쟁(Wanderlog,
 Booking·Agoda·Airbnb 위시리스트), 현상 유지(엑셀+구글맵, 앱 필터·리뷰)를
@@ -91,38 +91,38 @@ Booking·Agoda·Airbnb 위시리스트), 현상 유지(엑셀+구글맵, 앱 필
 표시</td>
 <td><code>docs/01_market.md</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>2-1. 인터뷰 질문지</td>
 <td>The Mom Test 원칙(지난 행동만 묻기)으로 7문항 → 보기형 → 구체화 →
 12문항 보기형으로 확정. 타이틀 "지난 여행, 숙소는 어떻게
 고르셨어요?"</td>
 <td><code>docs/02_survey-questions.md</code> (이번에 파일로 저장)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>2-2. 인수인계 메모</td>
 <td>인터뷰 전 시점의 인수인계</td>
 <td><code>docs/02_handoff.md</code> (지금은 이 문서로 대체)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2-3. 설문 실행·정리</td>
 <td>위 질문지로 설문 7건을 받고(2026-12-06 제출), 응답자별 정리와
 시장조사 가설 대비 같은 점·다른 점을 정리</td>
 <td><code>docs/02_interview.md</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3. 도메인 스토리</td>
 <td>도메인 스토리텔링 인터뷰 5문항(보기형)으로 '지금 방식'을 "[누가]
 {무엇을} 한다" 문장 7개로 정리하고, 서비스가 생긴 뒤 '바뀐 방식'
 3문장으로 바꿈</td>
 <td><code>docs/03_domain-story.md</code></td>
 </tr>
-<tr class="even">
+<tr>
 <td>4. PRD 초안</td>
 <td>문제, 타겟, 핵심 흐름, 안 만들 것, 행동 기준 지표·목표, 홍보 채널
 2개, O/X로 판정할 '지킬 것' 3문장</td>
 <td><code>docs/04_prd.md</code></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5. 서비스 정리</td>
 <td>서비스명 후보, 문제 정의(긴 버전·짧은 버전), 서비스 설명, 흐름을
 채팅에서 정리</td>
@@ -134,41 +134,41 @@ Booking·Agoda·Airbnb 위시리스트), 현상 유지(엑셀+구글맵, 앱 필
 업로드와 Vercel 배포</h3>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>단계</th>
 <th>한 일</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>GitHub 1차</td>
 <td><code>Project1</code> 저장소에 문서 5개와 README 푸시 (커밋
 <code>c0d5f95</code>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>GitHub 2차</td>
 <td><code>project1_6</code> 저장소에 같은 내용 푸시 (커밋
 <code>a7fffff</code>)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>GitHub 3차 (메인 확정)</td>
 <td><code>new-project</code> 저장소에 같은 내용 푸시 (커밋
 <code>db4bee2</code>). <strong>이 저장소가 메인</strong></td>
 </tr>
-<tr class="even">
+<tr>
 <td>Vercel 첫 배포</td>
 <td>프로젝트 <code>newproject-1</code>이 저장소를 Next.js로 잘못 인식해
 빌드 실패(ERROR)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Vercel 수정</td>
 <td><a href="https://github.com/jemkongkenzikong/new-project/pull/1">PR
-#1</a>로 문서를 한 페이지로 보여 주는 `index.html`, 정적 배포 설정
-<code>vercel.json</code>(framework: null), 페이지 생성 스크립트
+#1</a>로 문서를 한 페이지로 보여 주는 <code>index.html</code>, 정적 배포
+설정 <code>vercel.json</code>(framework: null), 페이지 생성 스크립트
 <code>scripts/build_site.sh</code> 추가. main에 병합(커밋
 <code>22f21a1</code>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Vercel 현재</td>
 <td>main 커밋 <code>22f21a1</code>의 Production 배포
 <strong>READY</strong> (2026-12-10 확인)</td>
@@ -232,38 +232,38 @@ CSV는 올리지 않는다.</li>
 <h2 id="5-저장소와-배포">5. 저장소와 배포</h2>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>항목</th>
 <th>위치</th>
 <th>상태</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>메인 저장소</td>
 <td><a
 href="https://github.com/jemkongkenzikong/new-project">https://github.com/jemkongkenzikong/new-project</a></td>
 <td>main 최신 커밋 <code>22f21a1</code>, 공개</td>
 </tr>
-<tr class="even">
+<tr>
 <td>이전 사본</td>
 <td><a
 href="https://github.com/jemkongkenzikong/Project1">https://github.com/jemkongkenzikong/Project1</a></td>
 <td>12-10 첫 푸시 그대로(문서만), 공개</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>이전 사본</td>
 <td><a
 href="https://github.com/jemkongkenzikong/project1_6">https://github.com/jemkongkenzikong/project1_6</a></td>
 <td>12-10 첫 푸시 그대로(문서만), 공개</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Vercel 프로젝트</td>
 <td><code>newproject-1</code> (<a
 href="https://vercel.com/jemkongkenzikong/newproject-1">대시보드</a>)</td>
 <td>Production READY</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>정식 주소</td>
 <td><a
 href="https://newproject-1-lovat.vercel.app">https://newproject-1-lovat.vercel.app</a></td>
@@ -421,30 +421,30 @@ href="https://newproject-1-lovat.vercel.app">https://newproject-1-lovat.vercel.a
 기준)</h2>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>지표</th>
 <th>현재</th>
 <th>목표</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>후보 3곳 비교를 끝내는 데 걸린 시간 (중앙값)</td>
 <td>숙소 하나에 3~5분(시장조사 블로그 1건). 3곳이면 약 9~15분은
 <strong>가정</strong></td>
 <td>10분 이내 (<strong>가정</strong>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>비교하는 동안 다른 앱·페이지로 이동한 횟수</td>
 <td>7명 중 4명이 6번 이상</td>
 <td>비교를 끝낸 사용자의 70%가 1회 이하 (<strong>가정</strong>)</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>비교를 시작한 사용자 중 동행에게 공유한 비율</td>
 <td>측정 전</td>
 <td>50% 이상 (<strong>가정</strong>)</td>
 </tr>
-<tr class="even">
+<tr>
 <td>비교를 시작한 사용자 중 한 곳을 정한 비율</td>
 <td>측정 전</td>
 <td>40% 이상 (<strong>가정</strong>)</td>
@@ -475,7 +475,522 @@ href="https://newproject-1-lovat.vercel.app">https://newproject-1-lovat.vercel.a
 필요하다.</li>
 <li>설문 응답이 보기에 쏠렸을 수 있어, 동선이 가장 큰 고통이라는 점은
 자유 서술로 재확인이 필요하다.</li>
-</ul></section><section id="01_market" class="doc"><div class="meta"><a href="https://github.com/jemkongkenzikong/new-project/blob/main/docs/01_market.md">docs/01_market.md</a></div><h1 id="01-시장경쟁-조사-저장한-숙소-최종-비교">01. 시장·경쟁 조사:
+</ul></section><section id="decisions" class="doc"><div class="meta"><a href="https://github.com/jemkongkenzikong/new-project/blob/main/docs/decisions.md">docs/decisions.md</a></div><h1 id="구현-전에-정해야-할-것-결정-기록">구현 전에 정해야 할 것 (결정
+기록)</h1>
+<blockquote>
+<p><strong>한 줄 요약:</strong> 화면·DB·권한을 설계하려면 답이 필요한
+질문 16개를 골랐다(문서에서 6개, 구현에 필요해 추가한 것 10개). 16개
+모두 제안대로 <strong>확정</strong>했다(Q1~Q5는 2026-12-10, Q6~Q16은
+2026-12-11).</p>
+</blockquote>
+<ul>
+<li>작성일: 2026-12-10</li>
+<li>근거: <code>04_prd.md</code>(PRD 초안),
+<code>03_domain-story.md</code>(도메인 스토리)</li>
+<li>상태 표기: <strong>제안</strong>(아직 확정 안 함) →
+<strong>확정</strong>(확정한 날짜와 함께 적음)</li>
+<li>기준: 각 기본값은 MVP에서 가장 단순한 쪽이다. PRD의 '안 만들 것'과
+'지킬 것'을 어기는 제안은 넣지 않았다.</li>
+<li>출처 표기: 문서의 열린 질문·논의점에서 온 항목은
+<strong>[문서]</strong>, 문서에는 없지만 구현에 꼭 필요한 항목은
+**[추가]**로 적었다.</li>
+</ul>
+<h3 id="지켜야-하는-prd-조건-모든-제안의-전제">지켜야 하는 PRD 조건
+(모든 제안의 전제)</h3>
+<ul>
+<li><strong>안 만들 것:</strong> 예약·결제 대행, 숙소 검색·추천, 일정
+자동 생성, 숙소 외 예약, 숙소 운영자용 기능</li>
+<li><strong>지킬 것 1:</strong> 비교 화면에 후보마다 최종
+가격(세금·수수료 포함), 일정 장소까지의 이동 시간, 무료 취소 마감일 세
+값이 모두 표시된다.</li>
+<li><strong>지킬 것 2:</strong> 후보 3곳을 비교하는 동안 다른 예약
+페이지나 지도 앱을 열지 않아도 비교를 끝낼 수 있다.</li>
+<li><strong>지킬 것 3:</strong> 사용자가 직접 누르기 전에는 예약이나
+결제가 실행되지 않는다.</li>
+</ul>
+<hr />
+<h2 id="한눈에-보기">한눈에 보기</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>질문</th>
+<th>MVP 기본값 제안</th>
+<th>출처</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>비교 하나의 단위는?</td>
+<td>여행 1개 = 숙소 1곳을 고르는 비교 1개</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-10)</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>누가 로그인해야 하나?</td>
+<td>아무도 가입하지 않는다. 처음 열면 자동으로 익명 계정이 생긴다</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-10)</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>데이터의 주인과 권한은?</td>
+<td>비교는 만든 사람 것. 동행은 보기와 자기 의견 쓰기만</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-10)</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>동행은 어떻게 들어오나?</td>
+<td>공유 링크 하나. 닉네임만 입력</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-10)</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>일정은 어떤 형태로 넣나?</td>
+<td>여행 날짜 + 가는 장소 목록(날짜 구분 없음)</td>
+<td>문서</td>
+<td><strong>확정</strong> (12-10)</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>후보 숙소 정보는 어떻게 넣나?</td>
+<td>이름, 주소, 예약 페이지 링크, 최종가, 취소 마감일을 직접 입력</td>
+<td>문서</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>최종 가격은 무엇을 기준으로 적나?</td>
+<td>전체 숙박 총액(세금·수수료 포함), 여행마다 통화 1개</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>취소 마감일을 첫 버전에 넣나?</td>
+<td>넣는다. 날짜 또는 '무료 취소 불가' 중 하나를 입력</td>
+<td>문서</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>이동 시간은 어떻게 정의하나?</td>
+<td>숙소 → 각 장소 편도 시간, 이동 수단은 여행마다 1개</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>대상 지역은?</td>
+<td>해외 여행</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>일정이 바뀌면 비교를 다시 하나?</td>
+<td>장소를 고치면 이동 시간을 자동으로 다시 계산</td>
+<td>문서</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>동행 의견은 어떤 형태인가?</td>
+<td>후보별 '좋아요'와 한 줄 메모</td>
+<td>문서</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q13</td>
+<td>의견이 갈리면 누가 정하나?</td>
+<td>만든 사람이 한 곳을 '확정'한다</td>
+<td>문서</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q14</td>
+<td>기준 숫자는?</td>
+<td>후보 최대 5곳, 장소 최대 5곳, 보관 기간 제한 없음</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q15</td>
+<td>지표를 위해 무엇을 기록하나?</td>
+<td>비교 생성, 공유 링크 첫 방문, 확정의 시각</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+<tr>
+<td>Q16</td>
+<td>주로 어떤 기기에서 쓰나?</td>
+<td>휴대폰 화면 우선</td>
+<td>추가</td>
+<td><strong>확정</strong> (12-11)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="1-비교의-단위와-사람">1. 비교의 단위와 사람</h2>
+<h3 id="q1-비교-하나의-단위는-추가--확정-2026-12-10-제안대로">Q1. 비교
+하나의 단위는? [추가] — <strong>확정</strong> (2026-12-10,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 여행 1개 = 숙소 1곳을 고르는 비교 1개.
+여행 하나에 숙소를 여러 번 나눠 묵는 경우는 비교를 따로 만든다.</li>
+<li><strong>이유:</strong> 도메인 스토리와 PRD는 "한 곳을 정한다"고만
+한다. 구간마다 숙소를 고르게 하면 일정·후보·결정이 모두 구간별로 나뉘어
+화면과 DB가 두 배로 복잡해진다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 1(모으기), 흐름 3(확정). DB의
+최상위 단위가 '여행(비교)' 하나가 된다.</li>
+<li><strong>나중에 할 것:</strong> 한 여행 안에서 구간별로 숙소를 고르는
+기능.</li>
+</ul>
+<h3 id="q2-누가-로그인해야-하나-추가--확정-2026-12-10-제안대로">Q2. 누가
+로그인해야 하나? [추가] — <strong>확정</strong> (2026-12-10,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 아무도 회원가입하지 않는다. 처음 열면
+그 브라우저에 익명 계정이 자동으로 생기고(Supabase 익명 로그인), 그
+계정으로 데이터 주인을 구분한다.</li>
+<li><strong>이유:</strong> 가입 단계가 없어야 "비교 시작 → 공유 → 확정"
+지표의 이탈이 적다. 그래도 계정 ID가 있으므로 DB 권한 규칙(RLS)을 걸 수
+있다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 1~3 모두. 첫 화면에 로그인
+화면이 없다.</li>
+<li><strong>알아 둘 점:</strong> 브라우저 데이터를 지우거나 다른 기기로
+바꾸면 만든 비교를 다시 열 수 없다.</li>
+<li><strong>나중에 할 것:</strong> 이메일 로그인으로 익명 계정을 옮겨
+붙이기(다른 기기에서 열기).</li>
+</ul>
+<h3 id="q3-데이터의-주인과-권한은-추가--확정-2026-12-10-제안대로">Q3.
+데이터의 주인과 권한은? [추가] — <strong>확정</strong> (2026-12-10,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>데이터</th>
+<th>주인</th>
+<th>만든 사람(준비자)</th>
+<th>동행</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>여행(일정, 이동 수단, 통화)</td>
+<td>준비자</td>
+<td>읽기·쓰기</td>
+<td>읽기</td>
+</tr>
+<tr>
+<td>후보 숙소</td>
+<td>준비자</td>
+<td>읽기·쓰기</td>
+<td>읽기</td>
+</tr>
+<tr>
+<td>이동 시간</td>
+<td>서버가 계산</td>
+<td>읽기</td>
+<td>읽기</td>
+</tr>
+<tr>
+<td>동행 의견</td>
+<td>쓴 사람</td>
+<td>읽기</td>
+<td>모두 읽기, 자기 것만 쓰기·지우기</td>
+</tr>
+<tr>
+<td>확정</td>
+<td>준비자</td>
+<td>읽기·쓰기</td>
+<td>읽기</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>이유:</strong> 도메인 스토리에서 후보를 모으고 정하는 사람은
+준비자이고, 동행은 의견을 낸다. 역할을 둘로만 나누면 권한 규칙이
+단순하다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 2(동행 의견), 흐름 3(확정).
+동행 화면에는 편집 버튼이 없다.</li>
+<li><strong>나중에 할 것:</strong> 동행도 후보를 추가하는 기능, 공동
+편집자.</li>
+</ul>
+<h3 id="q4-동행은-어떻게-들어오나-추가--확정-2026-12-10-제안대로">Q4.
+동행은 어떻게 들어오나? [추가] — <strong>확정</strong> (2026-12-10,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 준비자가 공유 링크 하나를 복사해
+보낸다. 동행은 링크를 열고 닉네임만 입력하면 보기와 의견 쓰기가 된다.
+링크는 만료되지 않는다.</li>
+<li><strong>이유:</strong> 설문에서 5명이 동행에게 보여주려 숙소를 다시
+열었다. 동행에게 가입을 요구하지 않는 것이 가장 단순하다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 2. 링크를 아는 사람은 누구나 볼
+수 있다는 점을 공유 화면에 알린다.</li>
+<li><strong>나중에 할 것:</strong> 링크 다시 만들기(이전 링크 끊기),
+링크 만료.</li>
+</ul>
+<hr />
+<h2 id="2-입력하는-정보">2. 입력하는 정보</h2>
+<h3 id="q5-일정은-어떤-형태로-넣나-문서--확정-2026-12-10-제안대로">Q5.
+일정은 어떤 형태로 넣나? [문서] — <strong>확정</strong> (2026-12-10,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 여행 이름, 체크인·체크아웃 날짜, 가는
+장소 목록(이름과 주소). 장소를 날짜별로 나누지 않는다.</li>
+<li><strong>이유:</strong> 도메인 스토리에서 준비자는 "날짜별 일정을
+먼저 잡고" 그 근처 숙소를 고른다. 하지만 이동 시간 비교에는 장소 목록만
+있으면 되고, 날짜별 구분은 화면을 복잡하게 만든다. 일정을 자동으로 짜
+주지 않으므로 '안 만들 것'과 맞는다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 1. 이동 시간 계산(Q9)의 입력이
+된다.</li>
+<li><strong>나중에 할 것:</strong> 날짜별 일정, 장소별 방문
+횟수·중요도.</li>
+</ul>
+<h3
+id="q6-후보-숙소-정보는-어떻게-넣나-문서--확정-2026-12-11-제안대로">Q6.
+후보 숙소 정보는 어떻게 넣나? [문서] — <strong>확정</strong>
+(2026-12-11, 제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 준비자가 후보마다 이름, 주소, 예약
+페이지 링크, 최종 가격, 무료 취소 마감일을 직접 입력한다. 주소는 지도
+좌표로만 바꿔 이동 시간 계산에 쓴다.</li>
+<li><strong>이유:</strong> 최종가와 취소 마감일을 서비스가 정확히 가져올
+수 있는지 확인하지 않았다(PRD 8장, 도메인 스토리 3장). 직접 입력은 이
+가정 없이 지킬 것 1을 지킨다. 숙소를 검색하거나 추천하지 않으므로 '안
+만들 것'과 맞는다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 1. 입력은 예약 페이지를 보며
+하지만, 비교하는 동안에는 다른 페이지를 열 필요가 없다(지킬 것 2).</li>
+<li><strong>나중에 할 것:</strong> 예약 페이지 링크에서 정보를 자동으로
+읽어 오기. 가능 여부(기술·약관) 조사가 먼저다.</li>
+</ul>
+<h3
+id="q7-최종-가격은-무엇을-기준으로-적나-추가--확정-2026-12-11-제안대로">Q7.
+최종 가격은 무엇을 기준으로 적나? [추가] — <strong>확정</strong>
+(2026-12-11, 제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 결제 직전 화면의 <strong>전체 숙박
+총액</strong>(세금·수수료 포함)을 적는다. 통화는 여행을 만들 때 하나
+고르고 모든 후보에 같이 쓴다.</li>
+<li><strong>이유:</strong> 지킬 것 1이 "세금·수수료 포함"을 요구한다.
+1박 가격과 총액이 섞이거나 통화가 다르면 나란히 비교할 수 없다. 환율
+변환은 외부 데이터가 필요해 단순하지 않다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 1(입력), 비교 화면(가격
+열).</li>
+<li><strong>나중에 할 것:</strong> 후보별 통화와 환율 변환, 1박 가격
+자동 계산 표시.</li>
+</ul>
+<h3
+id="q8-취소-마감일을-첫-버전에-넣나-문서--확정-2026-12-11-제안대로">Q8.
+취소 마감일을 첫 버전에 넣나? [문서] — <strong>확정</strong>
+(2026-12-11, 제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 넣는다. 후보마다 '무료 취소 마감 날짜'
+또는 '무료 취소 불가' 중 하나를 입력한다.</li>
+<li><strong>이유:</strong> 설문에서 취소 조건을 확인한 사람은 7명 중
+3명뿐이라 뺄지 논의가 있었다(PRD 8장). 하지만 PRD 지킬 것 1이 세 값 모두
+표시를 요구하므로, 빼는 제안은 하지 않는다. 빼려면 PRD를 먼저 고쳐야
+한다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 1(입력), 비교 화면(취소
+열).</li>
+<li><strong>나중에 할 것:</strong> 취소 수수료, 마감일 임박 알림.</li>
+</ul>
+<h3
+id="q9-이동-시간은-어떻게-정의하나-추가--확정-2026-12-11-제안대로">Q9.
+이동 시간은 어떻게 정의하나? [추가] — <strong>확정</strong> (2026-12-11,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 후보 숙소에서 각 장소까지의
+<strong>편도 시간</strong>을 표에 보여 주고, 후보마다 평균을 한 줄로
+요약한다. 이동 수단은 여행마다 하나(기본 대중교통)를 고른다. 시간은 지도
+경로 API로 서버에서 계산해 저장한다.</li>
+<li><strong>이유:</strong> 가장 답답한 순간으로 동선을 꼽은 사람이
+4명으로 가장 많아, 이동 시간이 비교의 중심이다. 하루 동선 합계처럼 방문
+순서가 필요한 계산은 일정 자동 생성에 가까워져 '안 만들 것'과 부딪힌다.
+편도 시간은 순서 없이 계산된다.</li>
+<li><strong>영향받는 흐름:</strong> 비교 화면(이동 시간 열). DB에 후보 ×
+장소마다 이동 시간 한 칸씩 저장한다.</li>
+<li><strong>나중에 할 것:</strong> 이동 수단별 비교, 출발 시각 기준
+계산, 계산 실패 시 직접 입력.</li>
+</ul>
+<h3 id="q10-대상-지역은-추가--확정-2026-12-11-제안대로">Q10. 대상
+지역은? [추가] — <strong>확정</strong> (2026-12-11, 제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 해외 여행. 지도 경로 API는 해외 경로를
+지원하는 것을 쓴다.</li>
+<li><strong>이유:</strong> 시장조사와 설문이 다룬 예약 서비스가 Booking,
+Agoda, Airbnb 같은 해외 숙소 서비스다. 국내 지도 서비스는 해외 경로가
+약하고, 해외용 지도 서비스는 국내 대중교통 경로에 제한이
+있다(<strong>가정</strong>, 확인 필요). 둘 다 지원하면 API를 두 개
+다뤄야 한다.</li>
+<li><strong>영향받는 흐름:</strong> 이동 시간 계산(Q9), 주소 입력(Q5,
+Q6).</li>
+<li><strong>나중에 할 것:</strong> 국내 여행 지원.</li>
+</ul>
+<h3
+id="q11-일정이-바뀌면-비교를-다시-하나-문서--확정-2026-12-11-제안대로">Q11.
+일정이 바뀌면 비교를 다시 하나? [문서] — <strong>확정</strong>
+(2026-12-11, 제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 준비자가 장소나 이동 수단을 고치면
+영향받는 이동 시간만 자동으로 다시 계산한다. 동행 의견은 그대로
+둔다.</li>
+<li><strong>이유:</strong> 도메인 스토리 3장에 "일정이 바뀔 때 비교를
+다시 하는지 확인이 필요"하다고 남아 있다. 직접 '다시 계산' 버튼을 누르게
+하면 오래된 값을 보고 정할 위험이 있다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 1, 비교 화면. 동행 화면도 새
+값을 본다.</li>
+<li><strong>나중에 할 것:</strong> 일정 변경 이력, 바뀐 값 표시.</li>
+</ul>
+<hr />
+<h2 id="3-동행-의견과-결정">3. 동행 의견과 결정</h2>
+<h3
+id="q12-동행-의견은-어떤-형태인가-문서--확정-2026-12-11-제안대로">Q12.
+동행 의견은 어떤 형태인가? [문서] — <strong>확정</strong> (2026-12-11,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 동행은 후보마다 '좋아요'를 누르고(여러
+곳 가능), 한 줄 메모를 남길 수 있다. 준비자도 같은 방식으로 의견을
+남긴다.</li>
+<li><strong>이유:</strong> 도메인 스토리에서 동행과 정리하는 방식이 세
+가지로 갈렸고, 의견이 갈릴 때 어떻게 정하는지는 모른다. 순위 매기기나
+투표 규칙보다 좋아요와 메모가 가장 단순하고, 흐름 3에서 "동행의 의견과
+나란히 놓인 비교"를 보여 주기에 충분하다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 2, 흐름 3. 비교 화면에 후보별
+좋아요 수와 메모가 함께 나온다.</li>
+<li><strong>나중에 할 것:</strong> 댓글 대화, 순위 매기기, 새 의견
+알림.</li>
+</ul>
+<h3
+id="q13-의견이-갈리면-누가-정하나-문서--확정-2026-12-11-제안대로">Q13.
+의견이 갈리면 누가 정하나? [문서] — <strong>확정</strong> (2026-12-11,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 준비자만 '이 숙소로 정하기'를 누를 수
+있고, 한 번에 한 곳만 확정된다. 확정은 바꿀 수 있다. 확정하면 그 숙소의
+예약 페이지 링크 버튼이 나타나고, 누르면 새 창으로 열기만 한다.</li>
+<li><strong>이유:</strong> 핵심 흐름 3에서 정하는 사람은 준비자다.
+서비스는 링크만 열고 예약·결제는 하지 않으므로 '안 만들 것'과 지킬 것
+3을 지킨다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 3. 지표 '한 곳을 정한 비율'의
+기준이 된다.</li>
+<li><strong>나중에 할 것:</strong> 동행 동의 요청, 확정 알림.</li>
+</ul>
+<hr />
+<h2 id="4-기준-숫자와-기록">4. 기준 숫자와 기록</h2>
+<h3 id="q14-기준-숫자는-추가--확정-2026-12-11-제안대로">Q14. 기준
+숫자는? [추가] — <strong>확정</strong> (2026-12-11, 제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong>
+<ul>
+<li>후보 숙소: 여행당 최대 5곳 (타겟이 후보 3곳 이상인 사람이므로 여유를
+둠)</li>
+<li>장소: 여행당 최대 5곳 (이동 시간 계산은 후보 × 장소만큼 API를
+부르므로 최대 25번)</li>
+<li>동행 수: 제한 없음</li>
+<li>보관 기간: 제한 없음. 준비자가 직접 지울 수 있다.</li>
+</ul></li>
+<li><strong>이유:</strong> 상한이 있어야 비교 화면이 휴대폰에 들어가고
+지도 API 비용을 예측할 수 있다. 보관 기간 제한은 자동 삭제 기능이 필요해
+MVP에서는 뺀다.</li>
+<li><strong>영향받는 흐름:</strong> 흐름 1(입력 제한), 비교 화면
+크기.</li>
+<li><strong>나중에 할 것:</strong> 실제 사용 데이터를 보고 상한 조정,
+여행이 끝난 뒤 자동 삭제.</li>
+</ul>
+<h3
+id="q15-지표를-위해-무엇을-기록하나-추가--확정-2026-12-11-제안대로">Q15.
+지표를 위해 무엇을 기록하나? [추가] — <strong>확정</strong> (2026-12-11,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 여행마다 세 시각을 DB에 남긴다. 비교를
+만든 시각, 공유 링크로 동행이 처음 들어온 시각, 처음 확정한 시각.</li>
+<li><strong>이유:</strong> PRD 5장 지표 중 '동행에게 공유한 비율'과 '한
+곳을 정한 비율'은 이 세 값으로 계산된다. 별도 분석 도구 없이 DB 하나로
+끝난다. '비교를 끝내는 데 걸린 시간'은 만든 시각부터 확정 시각까지로
+본다(입력 시간 포함).</li>
+<li><strong>영향받는 흐름:</strong> 흐름 1~3. 화면에는 보이지
+않는다.</li>
+<li><strong>나중에 할 것:</strong> 화면별 행동 기록, 분석 도구
+연결.</li>
+</ul>
+<h3 id="q16-주로-어떤-기기에서-쓰나-추가--확정-2026-12-11-제안대로">Q16.
+주로 어떤 기기에서 쓰나? [추가] — <strong>확정</strong> (2026-12-11,
+제안대로)</h3>
+<ul>
+<li><strong>MVP 기본값:</strong> 휴대폰 화면을 먼저 맞추고, PC에서도
+같은 화면이 넓게 보이게 한다.</li>
+<li><strong>이유:</strong> 동행은 메신저로 받은 링크를 휴대폰에서 열
+가능성이 높다(<strong>가정</strong>). 후보 5곳 × 값 3개 비교표가
+휴대폰에서 어떻게 보일지가 화면 설계의 핵심이 된다.</li>
+<li><strong>영향받는 흐름:</strong> 모든 화면.</li>
+<li><strong>나중에 할 것:</strong> PC 전용 넓은 비교표.</li>
+</ul>
+<hr />
+<h2 id="구현-범위-밖-이-문서에서-정하지-않음">구현 범위 밖 (이 문서에서
+정하지 않음)</h2>
+<p>문서의 열린 질문 중 답이 없어도 화면·DB·권한 설계에는 지장이 없는
+것들이다. 따로 진행한다.</p>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>출처</th>
+<th>어디서 다룰까</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>동선이 가장 큰 고통이라는 결과가 설문 보기 때문에 쏠렸나</td>
+<td>PRD 8장</td>
+<td>자유 서술 재인터뷰</td>
+</tr>
+<tr>
+<td>의견이 갈렸을 때 실제로 사람들이 어떻게 정하나</td>
+<td>도메인 스토리 3장</td>
+<td>재인터뷰 (Q13 기본값은 이와 별개로 정함)</td>
+</tr>
+<tr>
+<td>숙소 운영자의 일이 실제와 맞나</td>
+<td>도메인 스토리 3장</td>
+<td>숙소 운영자용 기능을 만들지 않으므로 보류</td>
+</tr>
+<tr>
+<td>최종가·취소 마감일을 자동으로 가져올 수 있나</td>
+<td>PRD 8장</td>
+<td>기술 조사 (Q6에서 직접 입력으로 우회)</td>
+</tr>
+<tr>
+<td>홍보 채널 2개의 효과</td>
+<td>PRD 6장</td>
+<td>출시 뒤 작은 시험</td>
+</tr>
+<tr>
+<td>지표 목표 숫자(10분, 70%, 50%, 40%)가 적절한가</td>
+<td>PRD 5장</td>
+<td>첫 사용자 데이터를 보고 조정</td>
+</tr>
+<tr>
+<td>비교하는 동안 다른 앱으로 이동한 횟수</td>
+<td>PRD 5장</td>
+<td>앱 안에서 잴 수 없음. 사용성 테스트에서 관찰</td>
+</tr>
+<tr>
+<td>타겟의 여행 빈도·연령·직업</td>
+<td>PRD 2장</td>
+<td>재인터뷰</td>
+</tr>
+</tbody>
+</table></section><section id="01_market" class="doc"><div class="meta"><a href="https://github.com/jemkongkenzikong/new-project/blob/main/docs/01_market.md">docs/01_market.md</a></div><h1 id="01-시장경쟁-조사-저장한-숙소-최종-비교">01. 시장·경쟁 조사:
 저장한 숙소 최종 비교</h1>
 <blockquote>
 <p><strong>한 줄 요약:</strong> 저장해 둔 숙소의 최종가(세금 포함), 취소
@@ -496,7 +1011,7 @@ href="https://newproject-1-lovat.vercel.app">https://newproject-1-lovat.vercel.a
 <h2 id="경쟁-현황">경쟁 현황</h2>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>유형</th>
 <th>서비스·방법</th>
 <th>누가 쓰나</th>
@@ -506,7 +1021,7 @@ href="https://newproject-1-lovat.vercel.app">https://newproject-1-lovat.vercel.a
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>직접 경쟁</td>
 <td>Google 호텔 (Google Travel)</td>
 <td>여러 예약 사이트 가격을 한 번에 보려는 여행자</td>
@@ -516,7 +1031,7 @@ href="https://newproject-1-lovat.vercel.app">https://newproject-1-lovat.vercel.a
 못 찾았어요</td>
 <td>가정</td>
 </tr>
-<tr class="even">
+<tr>
 <td>직접 경쟁</td>
 <td>트리바고 같은 메타서치</td>
 <td>최저가를 찾는 가격 민감형 여행자</td>
@@ -527,7 +1042,7 @@ href="https://newproject-1-lovat.vercel.app">https://newproject-1-lovat.vercel.a
 href="https://forums.moneysavingexpert.com/discussion/5455543/using-trivago">MoneySavingExpert
 포럼</a>, 2016-04-30</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>간접 경쟁</td>
 <td>Wanderlog (여행 일정 플래너)</td>
 <td>일정과 장소를 지도로 짜는 자유여행자</td>
@@ -537,7 +1052,7 @@ href="https://forums.moneysavingexpert.com/discussion/5455543/using-trivago">Mon
 href="https://trustpilot.com/review/wanderlog.com">Trustpilot</a>,
 2026-05-04</td>
 </tr>
-<tr class="even">
+<tr>
 <td></td>
 <td></td>
 <td></td>
@@ -547,7 +1062,7 @@ href="https://trustpilot.com/review/wanderlog.com">Trustpilot</a>,
 href="https://trustpilot.com/review/wanderlog.com">Trustpilot</a>,
 2026-07-19</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>간접 경쟁</td>
 <td>Booking.com, Agoda, Airbnb 위시리스트</td>
 <td>예약 앱 안에서 후보를 저장해 두는 대부분의 여행자</td>
@@ -558,7 +1073,7 @@ href="https://trustpilot.com/review/wanderlog.com">Trustpilot</a>,
 href="https://community.ricksteves.com/travel-forum/general-europe/booking-com-initial-rates-now-exclude-vat">Rick
 Steves 포럼</a>, 2026-02-02</td>
 </tr>
-<tr class="even">
+<tr>
 <td></td>
 <td></td>
 <td></td>
@@ -568,7 +1083,7 @@ Steves 포럼</a>, 2026-02-02</td>
 href="https://uk.trustpilot.com/review/www.agoda.com?page=5">Trustpilot</a>,
 2026-09-30</td>
 </tr>
-<tr class="odd">
+<tr>
 <td></td>
 <td></td>
 <td></td>
@@ -578,7 +1093,7 @@ href="https://uk.trustpilot.com/review/www.agoda.com?page=5">Trustpilot</a>,
 href="https://community.withairbnb.com/t5/Help/Listing-price-higher-than-map-price/m-p/1069684">Airbnb
 커뮤니티</a>, 날짜 표시 없음</td>
 </tr>
-<tr class="even">
+<tr>
 <td>현상 유지</td>
 <td>엑셀·구글시트에 정리하고 구글맵·스트리트뷰로 확인</td>
 <td>꼼꼼하게 준비하는 계획형 여행자</td>
@@ -590,7 +1105,7 @@ href="https://community.withairbnb.com/t5/Help/Listing-price-higher-than-map-pri
 href="https://allaboutplanners.com.au/travel-planning-how-to-choose-a-hotel-my-step-by-step-process/">All
 About Planners 블로그</a>, 2019-03-21 작성, 2026-08-01 갱신</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>현상 유지</td>
 <td>예약 앱 필터와 리뷰를 믿고 고르기</td>
 <td>시간 없는 일반 여행자</td>
@@ -742,7 +1257,7 @@ Airbnb).</li>
 <h2 id="1-응답자별-정리">1. 응답자별 정리</h2>
 <table>
 <thead>
-<tr class="header">
+<tr>
 <th>#</th>
 <th>누구 (여행 정보)</th>
 <th>마지막으로 한 때</th>
@@ -752,7 +1267,7 @@ Airbnb).</li>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>1</td>
 <td>가족여행, 괌 4박 5일</td>
 <td>6개월 이상 전</td>
@@ -761,7 +1276,7 @@ Airbnb).</li>
 <td>6개 항목을 모두 확인했고 후보는 3~5곳인데 결국 리뷰로 골랐어요. 예약
 후 후회했지만 그냥 갔어요</td>
 </tr>
-<tr class="even">
+<tr>
 <td>2</td>
 <td>베트남 여행</td>
 <td>3~6개월 전</td>
@@ -770,7 +1285,7 @@ Airbnb).</li>
 <td>목록가와 최종가 차이가 커서 숙소를 바꿨어요. 6개 항목을 모두
 확인했지만 후회했어요</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>3</td>
 <td>하노이 3박 4일</td>
 <td>3~6개월 전</td>
@@ -779,7 +1294,7 @@ Airbnb).</li>
 <td>최종가는 확인하지 않았고(리뷰·동선·사진만), 취소 조건은 한 번 더
 열어 봤어요. 후회는 없었어요</td>
 </tr>
-<tr class="even">
+<tr>
 <td>4</td>
 <td>강원도 1박</td>
 <td>1개월 이내</td>
@@ -788,7 +1303,7 @@ Airbnb).</li>
 <td>확인한 항목이 리뷰·사진뿐인데도 다른 사이트와 가격을 다시
 비교했어요. 예약 후 취소·재예약했어요</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>5</td>
 <td>일본·홍콩 여행</td>
 <td>1~3개월 전</td>
@@ -797,7 +1312,7 @@ Airbnb).</li>
 <td>예약 페이지와 지도 앱을 10번 이상 오갔고 결정은 동행의
 선택이었어요</td>
 </tr>
-<tr class="even">
+<tr>
 <td>6</td>
 <td>친구와 여행(도시는 자유 입력으로 "도시"라고만 적음)</td>
 <td>6개월 이상 전</td>
@@ -806,7 +1321,7 @@ Airbnb).</li>
 <td>후보를 찾는 기간이 당일인데도 6~10번 오갔고, 예약 후
 취소·재예약했어요</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>7</td>
 <td>싱가포르 3박 5일, 2인</td>
 <td>1개월 이내</td>
