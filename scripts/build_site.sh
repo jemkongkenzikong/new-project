@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-order=(04_prd 01_market 02_interview 03_domain-story 02_handoff)
-labels=("PRD 초안" "시장·경쟁 조사" "인터뷰 정리" "도메인 스토리" "인수인계 메모")
+order=(05_progress-summary 04_prd 01_market 02_survey-questions 02_interview 03_domain-story 02_handoff)
+labels=("진행 요약" "PRD 초안" "시장·경쟁 조사" "설문 질문지" "인터뷰 정리" "도메인 스토리" "옛 인수인계")
 
 nav=""; body=""
 for i in "${!order[@]}"; do
