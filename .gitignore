@@ -1,3 +1,7 @@
 # 설문 원본 등 개인 데이터 (공개 저장소에 올리지 않음)
 private/
 .DS_Store
+
+# 환경 변수 (Supabase 키 등 비밀값)
+.env
+.env*.local
