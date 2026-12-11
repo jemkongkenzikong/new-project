@@ -65,7 +65,11 @@ Deno.serve(async (req) => {
     if (missing.length === 0) return json({ computed: 0 });
 
     const key = Deno.env.get("GOOGLE_MAPS_API_KEY");
-    if (!key) return json({ error: "server_error", message: "GOOGLE_MAPS_API_KEY가 Supabase 비밀값에 없습니다." }, 500);
+    if (!key) {
+      // 값은 절대 내보내지 않고, 비슷한 이름의 비밀값이 있는지 이름만 알려 준다.
+      const similar = Object.keys(Deno.env.toObject()).filter((n) => /goog|map/i.test(n));
+      return json({ error: "server_error", message: "GOOGLE_MAPS_API_KEY가 Supabase 비밀값에 없습니다." + (similar.length ? ` (비슷한 이름: ${similar.join(", ")})` : "") }, 500);
+    }
 
     const origins = [...new Map(missing.map((m) => [m.c.id, m.c])).values()];
     const destinations = [...new Map(missing.map((m) => [m.p.id, m.p])).values()];
