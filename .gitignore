@@ -5,3 +5,12 @@ private/
 # 환경 변수 (Supabase 키 등 비밀값)
 .env
 .env*.local
+
+# Next.js / Node
+/node_modules
+/.next/
+/out/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*

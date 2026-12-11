@@ -15,7 +15,7 @@ for i in "${!order[@]}"; do
   body+="<section id=\"${id}\" class=\"doc\"><div class=\"meta\"><a href=\"https://github.com/jemkongkenzikong/new-project/blob/main/docs/${id}.md\">docs/${id}.md</a></div>${html}</section>"
 done
 
-cat > index.html <<HTML
+cat > public/docs/index.html <<HTML
 <!DOCTYPE html>
 <html lang="ko">
 <head>
