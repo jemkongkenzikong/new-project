@@ -1,26 +1,34 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ensureAnonymousUser } from "@/lib/supabase";
+import { ensureAnonymousUser, getSupabase } from "@/lib/supabase";
+import { nights, type Trip } from "@/lib/trips";
 
 type State =
   | { kind: "loading" }
   | { kind: "error"; message: string }
-  | { kind: "empty"; userId: string };
-// '내 여행 있음(목록)' 상태는 S2에서 trips 테이블이 생기면 추가한다.
+  | { kind: "ready"; userId: string; trips: Trip[] };
 
 export default function MyTrips() {
   const [state, setState] = useState<State>({ kind: "loading" });
 
   useEffect(() => {
-    ensureAnonymousUser()
-      .then((user) => setState({ kind: "empty", userId: user.id }))
-      .catch((e: unknown) =>
-        setState({
-          kind: "error",
-          message: e instanceof Error ? e.message : String(e),
-        }),
-      );
+    (async () => {
+      const user = await ensureAnonymousUser();
+      // RLS 때문에 내 여행만 돌아온다.
+      const { data, error } = await getSupabase()
+        .from("trips")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      setState({ kind: "ready", userId: user.id, trips: data as Trip[] });
+    })().catch((e: unknown) =>
+      setState({
+        kind: "error",
+        message: e instanceof Error ? e.message : String(e),
+      }),
+    );
   }, []);
 
   if (state.kind === "loading") {
@@ -38,15 +46,28 @@ export default function MyTrips() {
 
   return (
     <div>
-      <p className="mb-3">아직 여행이 없어요</p>
-      {/* 여행 만들기는 S2에서 연결한다. */}
-      <button
-        type="button"
-        disabled
-        className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
+      {state.trips.length === 0 ? (
+        <p className="mb-3">아직 여행이 없어요</p>
+      ) : (
+        <ul className="mb-4 divide-y rounded border" data-testid="trip-list">
+          {state.trips.map((t) => (
+            <li key={t.id}>
+              <Link href={`/trips/${t.id}`} className="block p-3 hover:bg-gray-50">
+                <span className="font-medium">{t.name}</span>
+                <span className="block text-sm text-gray-500">
+                  {t.check_in} ~ {t.check_out} ({nights(t.check_in, t.check_out)}박)
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link
+        href="/trips/new"
+        className="inline-block rounded bg-blue-600 px-4 py-2 text-white"
       >
         여행 만들기
-      </button>
+      </Link>
       <p className="mt-8 text-xs text-gray-400" data-testid="user-id">
         내 사용자 ID: {state.userId}
       </p>
