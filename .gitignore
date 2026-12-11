@@ -4,6 +4,7 @@ private/
 
 # 환경 변수 (Supabase 키 등 비밀값)
 .env
+.env.local
 .env*.local
 
 # Next.js / Node
